@@ -1,33 +1,32 @@
-# Practical 01: Nmap Host Discovery
+## Actual Scan Results
 
-## Objective
-To identify active hosts on a local network using Nmap.
-
-## Tool
-Nmap on Kali Linux.
-
-## Command Used
+**Command executed:**
 
 ```bash
 nmap -sn 10.0.2.0/24
 ```
 
-## Command Explanation
+**Scan summary:**
+- Total IP addresses scanned: 256
+- Active hosts reported: 3
+- Scan duration: 7.25 seconds
+- Nmap version: 7.991
 
-- `nmap`: Starts the Nmap scanning tool.
-- `-sn`: Performs host discovery without port scanning.
-- `10.0.2.0/24`: Specifies the local network range.
+**Discovered addresses:**
 
-## Results
-The scan was performed to identify reachable hosts on the authorised virtual lab network.
+| IP Address | Status | MAC Vendor |
+|---|---|---|
+| 10.0.2.2 | Up | QEMU virtual NIC |
+| 10.0.2.3 | Up | QEMU virtual NIC |
+| 10.0.2.15 | Up | Not reported |
 
-Actual discovered hosts and scan output are documented in the accompanying screenshot.
+**Observations:**
 
-## Learning Outcome
-Learned how to perform basic network host discovery and interpret Nmap host availability results.
+- Three IP addresses responded during host discovery.
+- The Kali VM uses the address 10.0.2.15.
+- The other discovered addresses belong to the virtual networking environment.
+- The scan used the `-sn` option, so it performed host discovery without a port scan.
 
-## Screenshot
-`03-nmap-host-discovery.png`
+**Conclusion:**
 
-## Security Scope
-Scanning was limited to the authorised virtual lab network.
+Successfully performed network host discovery using Nmap and identified three responsive addresses within the authorised virtual lab network.
